@@ -291,10 +291,11 @@
   animate();
 
   function doSomethingRandom() {
-    if (Math.random() < 0.5)
-      typeSomethingRandom();
-    else
-      randomMouseMovement();
+    if (document.activeElement == fakeSearch)
+      if (Math.random() < 0.5)
+        typeSomethingRandom();
+      else
+        randomMouseMovement();
   }
 
 
