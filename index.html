@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Google</title>
+  <style>
+    * {
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      cursor: none;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: white;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 15%;
+    }
+
+    .logo {
+      font-size: 64px;
+      font-weight: bold;
+      letter-spacing: -2px;
+    }
+
+    .logo span:nth-child(1) { color: #4285F4; }
+    .logo span:nth-child(2) { color: #EA4335; }
+    .logo span:nth-child(3) { color: #FBBC05; }
+    .logo span:nth-child(4) { color: #4285F4; }
+    .logo span:nth-child(5) { color: #34A853; }
+    .logo span:nth-child(6) { color: #EA4335; }
+
+    input {
+      margin-top: 20px;
+      width: 400px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 24px;
+      border: 1px solid #ddd;
+      outline: none;
+    }
+
+    /* fake cursor */
+    #fakeCursor {
+      position: absolute;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">
+    <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+  </div>
+  <input id="fakeSearch" type="text" placeholder="Search Google or type a URL">
+</div>
+
+<!-- Fake cursor (simple arrow image as base64) -->
+<img id="fakeCursor" width=32 src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAQAAABpN6lAAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAACYktHRAD/h4/MvwAAAAlwSFlzAAAAyAAAAMgAY/rnrQAAAAd0SU1FB+oDExMYEP/LhfEAAAABb3JOVAHPoneaAAAC20lEQVR42u3YP2sUYRDH8Sn0/IMxBoNEgrGySScIFkI48DUEBMVgIajvQBQVxEJttVcbERMEQSKCqIQQjZooURHFpJFrUmmlRBifuY3H3e2ze/vcrcUz8/umu31SzOfCzmaJZmk7mY6tE7B1ArZO4MYfMU3ghl8xTeBGZ9MEdQAh2GuUYB3ALkEDwCpBE4BNghYAiwRtAPYIUgDWCDwAtgi8AJYIMgDsEGQCWCHIAbBBkAtggaADgH6CjgDaCQoA6CYoBKCZoCCAXoLCAFoJAgB0EgQBaCQIBNBHEAygjaALAF0EXQFoIugSQA9B1wBaCHoA0EHQE4AGgh4B4ifoGSB2ghIA4iYoBSBmgpIA4iUoDSBWghIB4iQoFSBGgpIB4iMoHSA2gv8AEBdBIMBBppCfCAgCAW6FAURAkAvwkmttn/zmIRmrauK1+Dz388XUp+cF4J4BgDe8w10bct95azWuMK3RiHKAtzwg3/Qf4jupa0fkyhXVAIu8U4acpDPk7vvtzcm1VdqiFuB9Mv4DqrghV8kN3N4BuX5CKcASD8p4D9340nXiY/5luKAS4GMy/qP18cnd7NYqnmW4S06NqQP4lAw23RhfmiLPMjynZhk2AXxOHnIe0+aWE1Xdy7AB8IV3y/hPaGvqzDvi26m/gXE5fVkNwFceloGeesYnOql5GdYBviXjP/eOT1nLcL/8zoQCgGXeI6O8yBhfukZ8VOkydEPUX17M0LacU95l+Ct5YDoUPUD9v/a+DucmiS+oXIYywhz1dzznXYbfeYMsw+G4AeYLjC8t6lyGrwuOn7EMZ5JluClegIHCJzOW4T4hOE4mutq6DH/yDR5NbqKvbAA0LcMPfIr7kuFrdCnu22BI94nP8l0e+/fS+xmN00YyVLXxvv8H3aRRMtiCG36JTuc+N6rusI73QAghhBBCCCGEEEIIIYQQQgghhBBCCCGEEEIIIYQQQgghpLK/1TF2gKuCdkkAAAAldEVYdGRhdGU6Y3JlYXRlADIwMjYtMDMtMTlUMTk6MjQ6MTYrMDA6MDBjgbjHAAAAJXRFWHRkYXRlOm1vZGlmeQAyMDI2LTAzLTE5VDE5OjI0OjE2KzAwOjAwEtwAewAAACh0RVh0ZGF0ZTp0aW1lc3RhbXAAMjAyNi0wMy0xOVQxOToyNDoxNiswMDowMEXJIaQAAAAASUVORK5CYII=" alt="" />
+<script>
+  const cursor = document.getElementById("fakeCursor");
+
+  let mouseX = window.innerWidth  / 2;
+  let mouseY = window.innerHeight / 2;
+
+  let cursorX = window.innerWidth  / 2;
+  let cursorY = window.innerHeight / 2;
+
+  let offsetX = 0;
+  let offsetY = 0;
+
+  document.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    offsetX *= 0.9;
+    offsetY *= 0.9;
+  });
+
+  document.onmouseleave = () => {
+    cursor.style.visibility = "hidden";
+  }
+
+  fakeSearch.onkeyup = (e) => {
+    const words = e.target.value.split(" ").map(w => w.trim().toLowerCase()).filter(Boolean);
+
+    const randomWords = [
+      "rick",
+      "roll",
+      "pirate",
+      "prank",
+      "search",
+      "pictures",
+      "banana",
+      "r",
+      "rrr",
+      "rrrr",
+      "silly",
+      "prank",
+      "who+is",
+      "who+are",
+      "im+sorry",
+      "lol",
+      "lolol",
+      "sigma",
+      "sigma+sigma",
+      "skibidi",
+      "6",
+      "7",
+      "6+7",
+      "six",
+      "seven",
+      "six+seven",
+      "bbq",
+      "bbq+bacon+burger",
+      "toilet",
+      "skibidi+toilet",
+      "baby+gronk",
+      "phonk",
+      "kai+cenat",
+      "chinese+cat+dancing",
+      "near+me",
+      "directions+to",
+      "formula",
+      "define",
+      "definition",
+      "what+is",
+      "rofl",
+      "pepe",
+      "fortnite",
+      "t-rex",
+      "ulysses+spindle",
+      "broadway+cats",
+      "pvz",
+      "i+h8+kai",
+      "ronaldo+sui",
+      "ishowspeed+world+cup",
+      "asher",
+      "ily+asher",
+      "huntr/x",
+      "mira+huntr/x",
+      "super+monkey+ball",
+      "sf6+sucks",
+      "nfl+cardinals",
+      "jalen+waddle",
+      "chatgpt",
+      "...and+then+im+a+pirate",
+      "...",
+      "google",
+      "yahoo",
+      "cat+pictures",
+      "find+me+some",
+      "delicious+eggs",
+      "super+sonic+exe",
+      "zack+effron",
+      "travis+etienne+jr.",
+      "rrryan+reynolds",
+      "renjamin",
+      "jimmy+carter",
+      "1984",
+      "caligula",
+      "horses+<3",
+      "kitten+parasites",
+    ]
+
+    for(let i = 0; i < words.length; i ++) {
+      const randomOutcome = Math.random();
+      if (randomOutcome < 0.25) {
+        const randomWord = randomWords[Math.floor(Math.random() * randomWords.length)];
+        words[i] = randomWord;
+      } else if (randomOutcome < 0.5) {
+        const randomWord = randomWords[Math.floor(Math.random() * randomWords.length)];
+        words.splice(i, 0, randomWord);
+        i++;
+      }
+    }
+
+    const searchQuery = words.join("+");
+
+
+    if (e.keyCode == 13) {
+      cursor.style.display = "none";
+      window.open(`https://google.com/search?q=${searchQuery}`);
+    }
+  }
+
+  document.onmouseenter = (e) => {
+    cursor.style.visibility = "visible";
+    cursorX = e.clientX;
+    cursorY = e.clientY;
+    mouseX  = e.clientX;
+    mouseY  = e.clientY;
+    offsetX = 0
+    offsetY = 0
+    cursor.style.left = (cursorX) + "px";
+    cursor.style.top  = (cursorY) + "px";
+  }
+
+  function animate() {
+    cursorX += (offsetX + mouseX - cursorX) * 0.7;
+    cursorY += (offsetY + mouseY - cursorY) * 0.7;
+
+    cursor.style.left = (cursorX) + "px";
+    cursor.style.top  = (cursorY) + "px";
+
+    requestAnimationFrame(animate);
+  }
+
+  function wait(ms) {
+    return new Promise(res => {
+      setTimeout(res, ms);
+    })
+  }
+
+  async function typeSomethingRandom() {
+    const phrases = [
+      "Rick roll",
+      "Richard Astley",
+      "Prank me",
+      "I'm a pirate",
+      "Search for pictures of R",
+      "Search for R",
+      "RRR",
+      "RRRRRRRRRR",
+      "Rickey Roll",
+      "Fortnite",
+      "Skibidi",
+      "Siiiiix Seeevennn",
+      "Tyrannousaurs are AWESOME",
+      "Baby Gronk",
+      "Ulysses Spindle",
+      "Cats on broadway",
+      "plants vs zombies",
+      "i hate kai cenat",
+      "ronaldo SUI",
+      "ishowspeed world cup",
+      "sigma sigma asher",
+      "i love you asher",
+      "huntr/x new songs",
+      "mira from huntr/x: i love you asher",
+      "super monkey jujus hjaltland",
+      "street fighter SUX",
+      "arizona cardinals wide receivers",
+      "jalen waddle broncos trade",
+      "ChatGPT write me an essay",
+      "...and then I'm a pirate",
+      "...",
+      "google.com",
+      "yahoo dot com",
+      "cat pictures",
+      "find me some",
+      "delicious eggs",
+      "super sonic exe",
+      "zack effron",
+      "travis etienne jr.",
+      "RRRyan reynolds",
+      "renjamin",
+      "is president Jimmy Carter still alive",
+      "1974 presidential election",
+      "Caligula",
+      "horses <3",
+      "kitten parasites?",
+    ]
+
+    const randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+
+    for(c of [...randomPhrase]) {
+      await wait(Math.random() * 100).then(() => {
+        fakeSearch.value += c;
+      })
+    }
+    fakeSearch.focus();
+  }
+
+  function randomMouseMovement() {
+    const angle = Math.random() * Math.PI * 2;
+    offsetX = Math.cos(angle) * 150;
+    offsetY = Math.sin(angle) * 150;
+    fakeSearch.blur();
+  }
+
+  animate();
+
+  function doSomethingRandom() {
+    if (Math.random() < 0.5)
+      typeSomethingRandom();
+    else
+      randomMouseMovement();
+  }
+
+
+
+  setInterval(doSomethingRandom, 5000)
+</script>
+
+</body>
+</html>
